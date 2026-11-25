@@ -1,0 +1,40 @@
+{
+  "name": "abuja-radar",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "start": "next start",
+    "test": "node --import tsx --test",
+    "build": "next build --webpack",
+    "typecheck": "tsc --noEmit",
+    "payload": "node --env-file-if-exists=.env.local node_modules/payload/bin.js",
+    "db:setup": "npm run payload -- migrate && node --env-file-if-exists=.env.local --import tsx scripts/import-legacy.ts",
+    "db:sync-seed": "node --env-file-if-exists=.env.local --import tsx scripts/import-legacy.ts --sync-seed",
+    "db:legacy:setup": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --input-type=module -e \"import {migrate} from './neon-services.js'; await migrate()\"",
+    "check:neon": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/check-neon.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1177.0",
+    "@neon/config": "^1.14.7",
+    "@neon/env": "^2.1.10",
+    "@payloadcms/db-postgres": "3.93.0",
+    "@payloadcms/next": "3.93.0",
+    "next": "16.4.5",
+    "payload": "3.93.0",
+    "pg": "^8.23.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/pg": "^8.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,692 @@
+[
+  {
+    "slug": "abuja-xmas-fair",
+    "name": "Abuja Xmas Fair",
+    "description": "Browse craft, fashion and food stalls.",
+    "details": "Old Parade Ground, Garki · 9am daily · free",
+    "start": "2026-12-01",
+    "end": "2026-12-03",
+    "category": "Crafts, fashion & food",
+    "source": "https://www.visitabuja.org/event/abuja-xmas-fair-2026/"
+  },
+  {
+    "slug": "carnival-of-stories",
+    "name": "Carnival of Stories",
+    "description": "Explore Nigerian history in a walk-through clay city.",
+    "details": "Abuja · venue pending",
+    "start": "2026-12-01",
+    "end": "2026-12-05",
+    "category": "Art & Nigerian history",
+    "source": "https://www.visitabuja.org/events/category/arts-and-culture/"
+  },
+  {
+    "slug": "unplugged-abuja",
+    "name": "Unplugged Abuja",
+    "description": "A house party built around Afrobeats and amapiano.",
+    "details": "Ochacho Estate, Life Camp · 30 Nov, 6pm to 1 Dec, 2am",
+    "start": "2026-12-01",
+    "end": "2026-12-01",
+    "category": "Afrobeats & amapiano",
+    "source": "https://www.visitabuja.org/event/unplugged-abuja-the-house-party-experience/"
+  },
+  {
+    "slug": "sandralia-christmas-village",
+    "name": "Sandralia Christmas Village",
+    "description": "Opening night with lights, food and family entertainment.",
+    "details": "Sandralia Hotel, Jabi · 5–11pm",
+    "start": "2026-12-01",
+    "end": "2026-12-01",
+    "category": "Christmas & family",
+    "source": null
+  },
+  {
+    "slug": "medical-laughter-with-mc-a-m",
+    "name": "Medical Laughter with MC A M",
+    "description": "Stand-up comedy and dance with MC A M.",
+    "details": "Glasstop Lounge, Kubwa · 6pm",
+    "start": "2026-12-03",
+    "end": "2026-12-03",
+    "category": "Stand-up & dance",
+    "source": "https://ticketify.ng/event.php?slug=medical-laughter-with-mc-a-m-the-abuja-comedy-ceo-0-5-cultural-edition"
+  },
+  {
+    "slug": "kojo-auto-show",
+    "name": "Kojo Auto Show",
+    "description": "A three-day exhibition of cars.",
+    "details": "Conflicting venue listings · confirm with Kojo Motors",
+    "start": "2026-12-03",
+    "end": "2026-12-05",
+    "category": "Car exhibition · 3–5 Dec",
+    "source": "https://transportworldng.com/kojo-motors-plans-3-day-maiden-auto-show-as-nigerias-seat-of-power-hosts-award-winning-brands/"
+  },
+  {
+    "slug": "afriqa-creative-showcase",
+    "name": "Afriqa Creative Showcase",
+    "description": "Catch a film, a runway show or live music at the creative market.",
+    "details": "Old Parade Ground · free general pass",
+    "start": "2026-12-04",
+    "end": "2026-12-05",
+    "category": "Film screenings, runway, market & live music",
+    "source": "https://www.africacreativeshowcase.com/register"
+  },
+  {
+    "slug": "victony-capital-blockparty",
+    "name": "Victony × Capital BlockParty",
+    "description": "Victony brings The Bonfire Experience to Abuja.",
+    "details": "8pm · venue pending",
+    "start": "2026-12-04",
+    "end": "2026-12-04",
+    "category": "Concert & nightlife",
+    "source": "https://mainlandblockparty.com/event/capital-blockparty-the-bonfire-experience/?currency=ngn"
+  },
+  {
+    "slug": "euphoria-saturdays",
+    "name": "Euphoria Saturdays",
+    "description": "DJs and dancing at Anthill in Maitama.",
+    "details": "Anthill, Maitama · 8pm till late",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Music, dancing & nightlife",
+    "source": null
+  },
+  {
+    "slug": "moelogo-live-the-yoruba-healer",
+    "name": "Moelogo Live: The Yorùbá Healer",
+    "description": "An evening of live Afro-soul with Moelogo.",
+    "details": "The UpeRoom by Jireh Multimedia · 7:30pm",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Afro-soul concert",
+    "source": "https://www.thedettyapp.com/event/curated-tix-moelogo-live-in-abuja"
+  },
+  {
+    "slug": "aniwe-xchange-abuja",
+    "name": "AniWe Xchange Abuja",
+    "description": "Meet Abuja’s anime and cosplay community.",
+    "details": "United Nations House, Central Area · free registration",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Anime & cosplay",
+    "source": "https://aniweconvention.com/?page_id=266"
+  },
+  {
+    "slug": "the-capital-food-fest",
+    "name": "The Capital Food Fest",
+    "description": "Taste local food, watch cooking contests and take the kids along.",
+    "details": "Harrow Park · noon · free",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Food & family",
+    "source": null
+  },
+  {
+    "slug": "the-poc-collective-abuja",
+    "name": "The POC Collective Abuja",
+    "description": "Shop fashion, beauty, art and gifts from local creatives.",
+    "details": "Uzzitiz Center, Wuse · noon · free",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Fashion, beauty & art",
+    "source": null
+  },
+  {
+    "slug": "family-fun-and-olympics",
+    "name": "Family Fun and Olympics",
+    "description": "A family games day at Sandralia Christmas Village.",
+    "details": "Sandralia Hotel, Jabi · 10am–6pm",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Family & games",
+    "source": null
+  },
+  {
+    "slug": "owen-tees-comedy-flight-10-0",
+    "name": "Owen Tee’s Comedy Flight 10.0",
+    "description": "Owen Tee takes his stand-up show to a Jahi rooftop.",
+    "details": "Soul Lounge Resort, Jahi · red carpet 5pm",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Stand-up",
+    "source": "https://www.thisdaylive.com/2026/11/10/high-expectations-as-veteran-entertainer-owen-tee-set-to-mark-25-years-on-stage-with-comedy-flight-10-0-in-abuja/"
+  },
+  {
+    "slug": "abuja-charity-marathon",
+    "name": "Abuja Charity Marathon",
+    "description": "An early start for a community charity run.",
+    "details": "Arts Pavilion Field, opposite Radio House, Garki · 6am",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Running & community",
+    "source": "https://igacglobal.org/abuja-charity-marathon/"
+  },
+  {
+    "slug": "experience-kvng-the-bbq-party",
+    "name": "Experience KVNG: The BBQ Party",
+    "description": "An afternoon barbecue and social in Garki.",
+    "details": "Tee S Cee Event Centre, Garki · 1pm",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Food & social",
+    "source": "https://www.thedettyapp.com/detty-december"
+  },
+  {
+    "slug": "neon-house-party-4-0",
+    "name": "Neon House Party 4.0",
+    "description": "A neon-themed house party in the capital.",
+    "details": "Abuja · ask the host for the address",
+    "start": "2026-12-05",
+    "end": "2026-12-05",
+    "category": "Nightlife",
+    "source": "https://www.linkupnaija.com/events/bee576db-3f7f-43fd-8d18-3f53d6c37bb6"
+  },
+  {
+    "slug": "johnny-drille-johnnys-room-live-8",
+    "name": "Johnny Drille: Johnny’s Room Live 8",
+    "description": "Johnny Drille leads a live-band sing-along.",
+    "details": "Exhibition Pavilion, Central Area · listed for 6pm",
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "category": "Live band & sing-along",
+    "source": "https://www.mavinrecords.com/artists/johnny-drille/"
+  },
+  {
+    "slug": "the-famous-experience-my-private-part",
+    "name": "The Famous Experience: My Private Part",
+    "description": "An evening of comedy and music in Bwari.",
+    "details": "Ushafa Pottery Center, Bwari · 6pm",
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "category": "Comedy & music",
+    "source": "https://highlywelcome.com/event/the-famous-experience-my-private-part"
+  },
+  {
+    "slug": "festodram",
+    "name": "FESTODRAM",
+    "description": "A festival of live theatre in Gudu.",
+    "details": "TATIM Family Pavilion, Gudu · 5–9pm",
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "category": "Live theatre",
+    "source": "https://www.eventbrite.co.uk/e/festodram-a-festival-of-drama-like-no-other-2026-tickets-2003324103321?aff=ebdssbdestsearch"
+  },
+  {
+    "slug": "jmlic",
+    "name": "JMLIC",
+    "description": "Justin Muziq hosts an evening at The Grand Mirage.",
+    "details": "36 Port Harcourt Crescent, Garki · 4–8pm",
+    "start": "2026-12-06",
+    "end": "2026-12-06",
+    "category": "Music & nightlife",
+    "source": null
+  },
+  {
+    "slug": "the-old-school-party",
+    "name": "The Old School Party",
+    "description": "Retro music and old-school style in Garki.",
+    "details": "Blake Resort, Garki 2 · time pending",
+    "start": "2026-12-10",
+    "end": "2026-12-10",
+    "category": "Retro music & style",
+    "source": "https://highlywelcome.com/event/the-old-school-party"
+  },
+  {
+    "slug": "ravebujj-no-rules",
+    "name": "RAVEBUJJ: No Rules",
+    "description": "The No Rules rave takes over Sweetsound Hub.",
+    "details": "Eden Park & Garden, Utako · 5pm",
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "category": "Rave",
+    "source": "https://www.thedettyapp.com/events/abuja"
+  },
+  {
+    "slug": "suya-and-kilishi-festival",
+    "name": "Suya and Kilishi Festival",
+    "description": "Grill vendors, live music and DJ sets with Brass Island and Meatbank.",
+    "details": "Brass Island Lounge, Wuse Zone 5 · noon–11pm",
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "category": "Food, music & DJs",
+    "source": null
+  },
+  {
+    "slug": "ejanla-fest",
+    "name": "Ejanla Fest",
+    "description": "A music festival in Wuse 2.",
+    "details": "1099 First Avenue, Wuse 2 · doors pending",
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "category": "Music festival",
+    "source": "https://www.thedettyapp.com/events/abuja"
+  },
+  {
+    "slug": "hausa-international-book-and-arts-festival",
+    "name": "Hausa International Book and Arts Festival",
+    "description": "Books, poetry and translation at a Hausa arts festival.",
+    "details": "Institut Français, Abuja · time pending",
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "category": "Books, poetry & translation",
+    "source": "https://www.hausabaf.com/press-release-hibaf-2026"
+  },
+  {
+    "slug": "abuja-fashion-cocktail",
+    "name": "Abuja Fashion Cocktail",
+    "description": "Meet designers and fellow fashion enthusiasts.",
+    "details": "Venue supplied on registration",
+    "start": "2026-12-11",
+    "end": "2026-12-11",
+    "category": "Fashion & networking",
+    "source": "https://highlywelcome.com/event/abuja-fashion-cocktail-2026"
+  },
+  {
+    "slug": "euphoria-saturdays",
+    "name": "Euphoria Saturdays",
+    "description": "Saturday night on the dance floor at Anthill.",
+    "details": "Anthill, Maitama · 8pm till late",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "category": "Music, dancing & nightlife",
+    "source": null
+  },
+  {
+    "slug": "rock-music-festival",
+    "name": "Rock Music Festival",
+    "description": "A live music festival at Jabi Lake Mall.",
+    "details": "Jabi Lake Mall · red carpet 4pm, music 6pm",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "category": "Live music",
+    "source": "https://rockmusicfestival.ng/"
+  },
+  {
+    "slug": "capitol-film-fest-iv",
+    "name": "Capitol Film Fest IV",
+    "description": "Independent films, panel conversations and pop-ups.",
+    "details": "T.E.A.M. Compound, Life Camp · 4–9pm",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "category": "Independent film, panels & pop-ups",
+    "source": "https://highlywelcome.com/event/capitol-film-fest-the-iv"
+  },
+  {
+    "slug": "dj-tunez-blackout",
+    "name": "DJ Tunez Blackout",
+    "description": "Two nights with DJ Tunez in Wuse 2.",
+    "details": "Cage Club, Wuse 2 · 12 and 13 Dec",
+    "start": "2026-12-12",
+    "end": "2026-12-13",
+    "category": "DJ nights",
+    "source": "https://www.visitabuja.org/event/dj-tunez-blackout-abuja/"
+  },
+  {
+    "slug": "abuja-reggae-festival",
+    "name": "Abuja Reggae Festival",
+    "description": "An evening of live reggae in Gudu.",
+    "details": "Green View Garden, Gudu · 5pm",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "category": "Reggae concert",
+    "source": "https://www.visitabuja.org/event/abuja-reggae-festival-2026/"
+  },
+  {
+    "slug": "tde-2-0",
+    "name": "TDE 2.0",
+    "description": "A pool party with DJs and games.",
+    "details": "Abuja · location from @_unkles.kabal",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "category": "Pool party, games & DJs",
+    "source": "https://tix.africa/discover/tde-2"
+  },
+  {
+    "slug": "laughtercetamol-the-kings-edition",
+    "name": "Laughtercetamol: The Kings Edition",
+    "description": "MC EFCC hosts The Kings Edition of his stand-up show.",
+    "details": "Blossom Forth Event Center, Kubwa",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "category": "Stand-up with MC EFCC",
+    "source": "https://www.visitabuja.org/events/category/nightlife/page/2/"
+  },
+  {
+    "slug": "seize-the-day",
+    "name": "Seize the Day",
+    "description": "DJ Borsh brings Afro House, 3-Step and amapiano to the dance floor.",
+    "details": "5pm · venue shared after registration",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "category": "Afro House, 3-Step & amapiano",
+    "source": null
+  },
+  {
+    "slug": "jav-christmas-village",
+    "name": "JAV Christmas Village",
+    "description": "Techno Christmas at Jabi Lake Mall runs from 12 December to 3 January.",
+    "details": "Jabi Lake Mall · Jabi",
+    "start": "2026-12-12",
+    "end": "2027-01-03",
+    "category": "Christmas & nightlife",
+    "source": null
+  },
+  {
+    "slug": "the-masked-party",
+    "name": "The Masked Party",
+    "description": "A masked party starting in the afternoon.",
+    "details": "Tobix Recreational Park and Garden, Kado · 2pm",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "category": "Nightlife",
+    "source": "https://www.thedettyapp.com/events/abuja"
+  },
+  {
+    "slug": "heritage-fashion-show",
+    "name": "Heritage Fashion Show",
+    "description": "A runway show in the Central Business District.",
+    "details": "Monoliza, CBD · 4pm",
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "category": "Runway",
+    "source": "https://www.thedettyapp.com/events/abuja"
+  },
+  {
+    "slug": "wizkid-live-out-loud",
+    "name": "Wizkid: Live Out Loud",
+    "description": "Wizkid headlines Live Out Loud at Eagle Square.",
+    "details": "Eagle Square, Abuja · check ticket for time",
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "category": "Afrobeats concert",
+    "source": "https://wizkid.tix.africa/"
+  },
+  {
+    "slug": "a-night-with-the-king",
+    "name": "A Night with the King",
+    "description": "MC Godpikin brings comedy and gospel music to Kubwa.",
+    "details": "Eucharistic Heart School Field, Kubwa · main show 6pm",
+    "start": "2026-12-13",
+    "end": "2026-12-13",
+    "category": "Comedy & gospel music",
+    "source": "https://highlywelcome.com/event/a-night-with-the-king-with-mc-godpikin"
+  },
+  {
+    "slug": "fola-live-iconiq-fest",
+    "name": "Fola Live: ICONIQ FEST",
+    "description": "Fola headlines the Cloud 9 concert.",
+    "details": "Bali Recreational Park · doors pending",
+    "start": "2026-12-16",
+    "end": "2026-12-16",
+    "category": "Concert",
+    "source": "https://www.visitabuja.org/event/iconiq-fest-abuja-2026-fola-live-cloud-9/"
+  },
+  {
+    "slug": "the-oja-pami-experiment",
+    "name": "The Oja & Pami Experiment",
+    "description": "An early-evening live music session at the market.",
+    "details": "Art and Craft Market, Wuse · 5pm",
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "category": "Live music",
+    "source": "https://www.thedettyapp.com/events/abuja"
+  },
+  {
+    "slug": "christmas-carols-cocktails",
+    "name": "Christmas Carols & Cocktails",
+    "description": "Christmas carols over cocktails at the hotel.",
+    "details": "Johnwood Hotel by Bolton · time from hotel",
+    "start": "2026-12-18",
+    "end": "2026-12-18",
+    "category": "Christmas social",
+    "source": "https://ng.linkedin.com/company/johnwood-hotel-by-bolton"
+  },
+  {
+    "slug": "euphoria-saturdays",
+    "name": "Euphoria Saturdays",
+    "description": "A Saturday night of music and dancing in Maitama.",
+    "details": "Anthill, Maitama · 8pm till late",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "category": "Music, dancing & nightlife",
+    "source": null
+  },
+  {
+    "slug": "seyi-vibez-live-in-abuja",
+    "name": "Seyi Vibez Live in Abuja",
+    "description": "Seyi Vibez brings street-pop to the Apitainment Music Festival.",
+    "details": "Abuja Velodrome · 7pm",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "category": "Street-pop concert",
+    "source": "https://www.apitix.com/product/seyi-vibez-live-in-abuja/"
+  },
+  {
+    "slug": "fire-sand-abuja-detty-edition",
+    "name": "FIRE&SAND: Abuja Detty Edition",
+    "description": "A beach-style rave in Wuse 2.",
+    "details": "Bali Recreational Park, Wuse 2 · 7pm",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "category": "Beach-style rave",
+    "source": "https://www.thisisvenuo.com/events/fireandsand-abuja-detty-edition"
+  },
+  {
+    "slug": "reggae-rave-high-on-rhythm",
+    "name": "Reggae Rave: High on Rhythm",
+    "description": "Reggae and Caribbean sounds at the Christmas Village.",
+    "details": "JAV Christmas Village, Old Parade Ground · 6pm",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "category": "Reggae & Caribbean sounds",
+    "source": "https://www.visitabuja.org/event/reggae-rave-2026-high-on-rhythm/"
+  },
+  {
+    "slug": "candle-strings-holiday-edition",
+    "name": "Candle & Strings: Holiday Edition",
+    "description": "A holiday strings concert with two evening sittings.",
+    "details": "NAF Conference Centre · 6:30pm or 9:30pm",
+    "start": "2026-12-19",
+    "end": "2026-12-19",
+    "category": "Live strings concert",
+    "source": "https://candleandstrings.com/collections/the-christmas-edition"
+  },
+  {
+    "slug": "genxpo",
+    "name": "GENXPO",
+    "description": "Browse fashion stalls, play games and catch DJ sets.",
+    "details": "Tobix Park, Kado · 2pm",
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "category": "Fashion, DJs, games & vendors",
+    "source": "https://www.visitabuja.org/event/genxpo-2026/"
+  },
+  {
+    "slug": "odumodublvck-rise-of-the-machine",
+    "name": "ODUMODUBLVCK: Rise of the Machine",
+    "description": "The Abuja rapper returns home for a Kalacious Entertainment concert.",
+    "details": "5pm · venue pending",
+    "start": "2026-12-20",
+    "end": "2026-12-20",
+    "category": "Rap concert",
+    "source": null
+  },
+  {
+    "slug": "cavy-fest-with-the-cavemen",
+    "name": "Cavy Fest with The Cavemen.",
+    "description": "Live highlife with The Cavemen.",
+    "details": "Bali, City Park, Wuse 2 · show time unconfirmed",
+    "start": "2026-12-22",
+    "end": "2026-12-22",
+    "category": "Live highlife",
+    "source": "https://www.vibescalendar.org/events/cavy-fest-abuja"
+  },
+  {
+    "slug": "night-of-classics",
+    "name": "Night of Classics",
+    "description": "Soprano Patience Ehi Ekwere hosts an evening of classical music.",
+    "details": "Congress Hall, Transcorp Hilton, Maitama · 5pm",
+    "start": "2026-12-22",
+    "end": "2026-12-22",
+    "category": "Classical music",
+    "source": null
+  },
+  {
+    "slug": "north-funny-with-sadiq-comedian",
+    "name": "North Funny with Sadiq Comedian",
+    "description": "Sadiq Comedian hosts a night of stand-up.",
+    "details": "Merit House, Maitama · red carpet 6pm, show 7pm",
+    "start": "2026-12-23",
+    "end": "2026-12-23",
+    "category": "Stand-up",
+    "source": "https://highlywelcome.com/event/north-funny-with-sadiq-comedian"
+  },
+  {
+    "slug": "gospel-after-hours-greatman-takit",
+    "name": "Gospel After Hours × Greatman Takit",
+    "description": "A Christmas Eve gospel concert with Greatman Takit.",
+    "details": "Bali Event Centre · 4pm",
+    "start": "2026-12-24",
+    "end": "2026-12-24",
+    "category": "Christmas Eve concert",
+    "source": "https://www.thisisvenuo.com/events/gospel-after-hours-greatman-takit"
+  },
+  {
+    "slug": "christmas-day-family-brunch",
+    "name": "Christmas Day Family Brunch",
+    "description": "A family brunch on Christmas Day.",
+    "details": "Johnwood Hotel by Bolton · check seating times",
+    "start": "2026-12-25",
+    "end": "2026-12-25",
+    "category": "Food & family",
+    "source": "https://ng.linkedin.com/company/johnwood-hotel-by-bolton"
+  },
+  {
+    "slug": "gwarinpa-xmas-new-years-village-fair",
+    "name": "Gwarinpa Xmas & New Year’s Village Fair",
+    "description": "Food, shopping and family activities. The fair returns on 1–3 January.",
+    "details": "Evelyn Creations and Park, 3rd Avenue Junction",
+    "start": "2026-12-25",
+    "end": "2026-12-28",
+    "category": "Food, shopping & family",
+    "source": null
+  },
+  {
+    "slug": "gwarinpa-xmas-new-years-village-fair",
+    "name": "Gwarinpa Xmas & New Year’s Village Fair",
+    "description": "The village fair returns for the New Year.",
+    "details": "Evelyn Creations and Park, 3rd Avenue Junction",
+    "start": "2027-01-01",
+    "end": "2027-01-03",
+    "category": "Food, shopping & family",
+    "source": null
+  },
+  {
+    "slug": "boxing-day-sip-paint",
+    "name": "Boxing Day Sip & Paint",
+    "description": "Paint over drinks on Boxing Day.",
+    "details": "Johnwood Hotel by Bolton · time from hotel",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "category": "Art & social",
+    "source": "https://ng.linkedin.com/company/johnwood-hotel-by-bolton"
+  },
+  {
+    "slug": "otaku-connect-maruchibasu",
+    "name": "Otaku Connect: MARUCHIBASU",
+    "description": "Anime, a cosplay runway and competitive gaming.",
+    "details": "Noon · Abuja venue sent to ticket holders",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "category": "Anime, cosplay runway & competitive gaming",
+    "source": "https://otakutv.co/otakuconnect/abuja"
+  },
+  {
+    "slug": "gwarinpa-street-carnival",
+    "name": "Gwarinpa Street Carnival",
+    "description": "A Boxing Day street carnival in Gwarinpa.",
+    "details": "Gwarinpa · 8pm",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "category": "Street carnival",
+    "source": null
+  },
+  {
+    "slug": "the-edit-fashion-festival",
+    "name": "The Edit Fashion Festival",
+    "description": "J Casual brings fashion, shopping and music to Kado.",
+    "details": "Tobix Garden, Kado · 1pm",
+    "start": "2026-12-26",
+    "end": "2026-12-26",
+    "category": "Fashion, shopping & music",
+    "source": "https://wetinuneed.com/event/beauty-fashion/kado/the-edit-fashion-festival"
+  },
+  {
+    "slug": "bwari-street-jamz-8-0",
+    "name": "Bwari Street Jamz 8.0",
+    "description": "A gospel and talent showcase in Bwari.",
+    "details": "Bwari · 4pm · meeting point pending",
+    "start": "2026-12-27",
+    "end": "2026-12-27",
+    "category": "Gospel & talent showcase",
+    "source": "https://highlywelcome.com/event/bwari-street-jamz-8th-edition"
+  },
+  {
+    "slug": "llona-on-the-road",
+    "name": "Llona: On The Road",
+    "description": "Llona brings the On The Road concert to Abuja.",
+    "details": "Bali Abuja · main show 6pm",
+    "start": "2026-12-29",
+    "end": "2026-12-29",
+    "category": "Concert",
+    "source": "https://www.visitabuja.org/event/llona-on-the-road-abuja/"
+  },
+  {
+    "slug": "afrobeat-carnival",
+    "name": "Afrobeat Carnival",
+    "description": "Music and culture at the National Stadium Helipad.",
+    "details": "National Stadium Helipad · doors pending",
+    "start": "2026-12-30",
+    "end": "2026-12-30",
+    "category": "Music & culture",
+    "source": "https://www.visitabuja.org/event/afrobeat-carnival-abuja/"
+  },
+  {
+    "slug": "abuja-carnival",
+    "name": "Abuja Carnival",
+    "description": "A city carnival with cultural performances.",
+    "details": "Eagle Square · time pending",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "category": "Culture & performance",
+    "source": "https://tix.africa/discover/abuja-carnival"
+  },
+  {
+    "slug": "new-years-eve-gala-dinner",
+    "name": "New Year’s Eve Gala Dinner",
+    "description": "Gala dining and a countdown to midnight.",
+    "details": "Johnwood Hotel by Bolton · time from hotel",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "category": "Dining & countdown",
+    "source": "https://ng.linkedin.com/company/johnwood-hotel-by-bolton"
+  },
+  {
+    "slug": "ctm-auto-countdown-festival-2027",
+    "name": "CTM Auto Countdown Festival 2027",
+    "description": "Cars and bikes meet for a countdown into New Year’s Day.",
+    "details": "Harrow Park, Wuse 2 · 5pm onwards",
+    "start": "2026-12-31",
+    "end": "2026-12-31",
+    "category": "Car & bike meet",
+    "source": "https://www.linkupnaija.com/events/c574d4f7-3cae-4d79-a142-9e558aacf7b8"
+  },
+  {
+    "slug": "trap-city-live",
+    "name": "Trap City Live",
+    "description": "Hip-hop, streetwear, skating and dance at TRAPITALL Fest.",
+    "details": "Abuja · 3–11pm planned · venue pending",
+    "start": "2026-12-12",
+    "end": "2026-12-12",
+    "category": "Hip-hop & streetwear",
+    "source": null
+  }
+]
