@@ -43,3 +43,15 @@ Design: Let a dedicated editor account use Payload's existing Events and Occurre
 ### Agent connection review
 
 Payload API keys are enabled for the existing Users collection. The generated migration was trimmed to add only three nullable API-key columns; its snapshot reflects the current schema. The obsolete custom event endpoint and MCP plugin attempt were removed. The owner's existing calendar edits remain untouched. All 12 tests and standalone TypeScript check pass. The production migration could not be applied from this terminal because the Neon host did not resolve. A write-capable ChatGPT tool or authenticated Payload browser session still needs to be configured for the daily agent, and the local changes still need deployment by the owner. No production rows or GitHub state were changed.
+
+## Abuja Event Queue importer
+
+- [x] Read intake docs, collections, Next route guidance, and existing status
+- [x] Implement authenticated Google Sheets to Payload importer with header mapping and strict eligibility
+- [x] Add dry-run and one-event modes, plus concurrent retry handling through seedKey uniqueness
+- [x] Test authorization and eligibility; verify modes and retry paths by code review
+- [x] Run tests, typecheck, build, and document smoke tests; leave cron unscheduled
+
+### Importer review
+
+The route is present in the production build. All 15 tests, TypeScript, and the build pass. The route checks CRON_SECRET before making external requests. It reads the sheet's header row, skips unverified, past, non-Abuja, and incomplete rows, and writes through Payload's editor API. The unique occurrence seedKey prevents concurrent duplicate inserts. No Vercel schedule was added. Live smoke tests remain pending deployment and access to the production variables.
