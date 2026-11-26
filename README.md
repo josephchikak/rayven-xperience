@@ -32,3 +32,5 @@ Saved occurrences and approved business channels appear in the public calendar a
 Run `npm test`, `npm run typecheck`, and `npm run build`, then `npm start`. The calendar download at `/calendar.json` is stored under a content-addressed key in the private Neon `uploads` bucket and checked byte for byte before it is served. From another terminal, run `npm run check:neon` against the running app. Set `PORT` for another local port.
 
 Configure `NEXT_PUBLIC_SITE_URL` to the final public origin before deployment so metadata and the sitemap use the live address. Password reset emails need a mail adapter before the admin is exposed publicly.
+
+For the Payload editor API workflow, agent credential setup, and ChatGPT prompt, see [docs/agent-event-intake.md](docs/agent-event-intake.md).

@@ -88,12 +88,17 @@ export default async function CalendarPage ({ searchParams }: { searchParams: Pr
         </Link>
       })}
     </div>
-    <section id="agenda" aria-label={day ? `Events on ${dateLabel(day)}` : 'Events this month'}>
-      <h2>{day ? dateLabel(day) : 'This month'}</h2>
-      {day ? <Link href={calendarUrl(month, city, undefined, query)}>All dates</Link> : null}
-      {selected.length ? selected.map((event, index) => <EventCard key={`${event.slug}-${event.start_day}-${index}`} event={event} />) : <p>No matching events.</p>}
-      {query && !selected.length ? <Link href={calendarUrl(month, city)}>Reset search</Link> : null}
-    </section>
+    <details id="agenda" className="agenda" open={Boolean(day || query || selected.length)}>
+      <summary className="agenda-summary">
+        <span className="agenda-title" role="heading" aria-level={2}>{day ? dateLabel(day) : 'This month'}</span>
+        <span className="agenda-count">{selected.length} {selected.length === 1 ? 'listing' : 'listings'}</span>
+      </summary>
+      <div className="agenda-content">
+        {day ? <Link href={calendarUrl(month, city, undefined, query)}>All dates</Link> : null}
+        {selected.length ? selected.map((event, index) => <EventCard key={`${event.slug}-${event.start_day}-${index}`} event={event} />) : <p>No matching events.</p>}
+        {query && !selected.length ? <Link href={calendarUrl(month, city)}>Reset search</Link> : null}
+      </div>
+    </details>
     {/* <p><Link href={`/calendar.json?city=${city}`}>Download {cityLabel} calendar (JSON)</Link></p> */}
   </>
 }
