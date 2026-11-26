@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto'
-import { importAbujaQueue } from '@/lib/abuja-event-import'
+import { ImportStageError, importAbujaQueue } from '@/lib/abuja-event-import'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -22,7 +22,10 @@ export async function GET (request: Request) {
     const baseUrl = process.env.NODE_ENV === 'production' ? 'https://rayven-xperience.vercel.app' : new URL(request.url).origin
     const result = await importAbujaQueue(mode, baseUrl, { account, spreadsheetId, apiKey })
     return Response.json(result, { headers: { 'Cache-Control': 'no-store' } })
-  } catch {
+  } catch (error) {
+    const stage = error instanceof ImportStageError ? error.stage : 'unexpected'
+    const status = error instanceof ImportStageError ? error.status : undefined
+    console.error('Abuja event import failed', { stage, ...(status === undefined ? {} : { status }) })
     return Response.json({ error: 'Import failed; check server logs for service status' }, { status: 502, headers: { 'Cache-Control': 'no-store' } })
   }
 }

@@ -2,6 +2,14 @@ import { createSign } from 'node:crypto'
 import { currentCalendarDate, isDate } from './dates'
 
 type Mode = 'dry-run' | 'one' | 'all'
+export type ImportStage = 'google-credentials' | 'google-token' | 'sheets-read' | 'queue-headers' | 'payload-read' | 'payload-write'
+
+export class ImportStageError extends Error {
+  constructor (readonly stage: ImportStage, readonly status?: number) {
+    super(`Import failed at ${stage}`)
+  }
+}
+
 type Candidate = {
   slug: string
   name: string
@@ -36,7 +44,7 @@ export function readQueue (values: string[][], today = currentCalendarDate()) {
   const indexes = Object.fromEntries(Object.keys(aliases).map(key => [key, column(key as keyof typeof aliases)])) as Record<keyof typeof aliases, number>
   const required: Array<keyof typeof aliases> = ['name', 'city', 'startDay', 'verified', 'description', 'details', 'category', 'source']
   const missing = required.filter(key => indexes[key] < 0)
-  if (missing.length) throw new Error(`Missing sheet columns: ${missing.join(', ')}`)
+  if (missing.length) throw new ImportStageError('queue-headers')
   const candidates: Candidate[] = []
   let skipped = 0
 
@@ -61,35 +69,56 @@ export function readQueue (values: string[][], today = currentCalendarDate()) {
 }
 
 async function googleAccessToken (rawAccount: string) {
-  const account = JSON.parse(rawAccount) as { client_email?: string, private_key?: string }
-  if (!account.client_email || !account.private_key) throw new Error('Invalid Google service account configuration')
-  const now = Math.floor(Date.now() / 1000)
-  const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
-  const unsigned = `${encode({ alg: 'RS256', typ: 'JWT' })}.${encode({ iss: account.client_email, scope: 'https://www.googleapis.com/auth/spreadsheets.readonly', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`
-  const signer = createSign('RSA-SHA256')
-  signer.update(unsigned)
-  const assertion = `${unsigned}.${signer.sign(account.private_key.replace(/\\n/g, '\n')).toString('base64url')}`
-  const response = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion }), cache: 'no-store' })
-  if (!response.ok) throw new Error(`Google authentication failed (${response.status})`)
-  const result = await response.json() as { access_token?: string }
-  if (!result.access_token) throw new Error('Google authentication returned no token')
-  return result.access_token
+  let assertion: string
+  try {
+    const account = JSON.parse(rawAccount) as { client_email?: string, private_key?: string }
+    if (!account.client_email || !account.private_key) throw new Error('Invalid service account')
+    const now = Math.floor(Date.now() / 1000)
+    const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
+    const unsigned = `${encode({ alg: 'RS256', typ: 'JWT' })}.${encode({ iss: account.client_email, scope: 'https://www.googleapis.com/auth/spreadsheets.readonly', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`
+    const signer = createSign('RSA-SHA256')
+    signer.update(unsigned)
+    assertion = `${unsigned}.${signer.sign(account.private_key.replace(/\\n/g, '\n')).toString('base64url')}`
+  } catch {
+    throw new ImportStageError('google-credentials')
+  }
+  try {
+    const response = await fetch('https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion }), cache: 'no-store' })
+    if (!response.ok) throw new ImportStageError('google-token', response.status)
+    const result = await response.json() as { access_token?: string }
+    if (!result.access_token) throw new ImportStageError('google-token', response.status)
+    return result.access_token
+  } catch (error) {
+    if (error instanceof ImportStageError) throw error
+    throw new ImportStageError('google-token')
+  }
 }
 
 async function getSheetValues (account: string, spreadsheetId: string) {
   const token = await googleAccessToken(account)
   const url = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/A1%3AAZ?valueRenderOption=FORMATTED_VALUE`
-  const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' })
-  if (!response.ok) throw new Error(`Google Sheets read failed (${response.status})`)
-  const result = await response.json() as { values?: string[][] }
-  if (!Array.isArray(result.values)) throw new Error('Google Sheets returned no rows')
-  return result.values
+  try {
+    const response = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' })
+    if (!response.ok) throw new ImportStageError('sheets-read', response.status)
+    const result = await response.json() as { values?: string[][] }
+    if (!Array.isArray(result.values)) throw new ImportStageError('sheets-read', response.status)
+    return result.values
+  } catch (error) {
+    if (error instanceof ImportStageError) throw error
+    throw new ImportStageError('sheets-read')
+  }
 }
 
 async function payloadRequest (baseUrl: string, apiKey: string, path: string, body?: object) {
-  const response = await fetch(`${baseUrl}${path}`, { method: body ? 'POST' : 'GET', headers: { Authorization: `users API-Key ${apiKey}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
-  if (!response.ok) throw new Error(`Payload ${body ? 'write' : 'read'} failed (${response.status})`)
-  return response.json() as Promise<{ docs?: Array<{ id: number | string }>, doc?: { id: number | string }, events?: Array<{ slug: string, city: string, start_day: string }> }>
+  const stage = body ? 'payload-write' : 'payload-read'
+  try {
+    const response = await fetch(`${baseUrl}${path}`, { method: body ? 'POST' : 'GET', headers: { Authorization: `users API-Key ${apiKey}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+    if (!response.ok) throw new ImportStageError(stage, response.status)
+    return await response.json() as { docs?: Array<{ id: number | string }>, doc?: { id: number | string }, events?: Array<{ slug: string, city: string, start_day: string }> }
+  } catch (error) {
+    if (error instanceof ImportStageError) throw error
+    throw new ImportStageError(stage)
+  }
 }
 
 export async function importAbujaQueue (mode: Mode, baseUrl: string, config: { account: string, spreadsheetId: string, apiKey: string }) {

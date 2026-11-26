@@ -5,3 +5,4 @@
 - Preserve local calendar edits when correcting visibility, and keep the first event list visible without requiring the visitor to discover an expandable section
 - A schema migration and an old `next start` process can coexist after a build; check the process logs and restart it before attributing an HTTP 500 to missing data
 - When the user describes an agent as a normal team member, start with Payload's existing editor account and collection API. Do not add a second intake service or request Vercel access unless the existing path cannot meet the need
+- For multi-stage server importers, include safe stage and upstream status diagnostics from the start so a generic 502 can be traced without exposing credentials or upstream response bodies
