@@ -7,11 +7,11 @@
 - [x] Add occurrence field, nullable migration, generated types, and public projection
 - [x] Render direct images or flyer links on event details
 - [x] Run tests and typecheck, and review diff
-- [ ] Push `abuja-flyers` and verify remote commit
+- [x] Push `abuja-flyers` and verify remote commit
 
 ### Flyer review
 
-`npm test` passes all 20 tests, `npm run typecheck` passes, and `npm run build` succeeds. The generated migration adds one nullable column. Production migration and deployment remain pending review.
+`npm test` passes all 20 tests, `npm run typecheck` passes, and `npm run build` succeeds. The generated migration adds one nullable column. The first pushed commit was verified against the remote ref. Production migration and deployment remain pending review.
 
 - [x] Inspect the existing app, database schema, seed, and Neon handoff
 - [x] Confirm supported Node, Next.js, and Payload versions from official docs
