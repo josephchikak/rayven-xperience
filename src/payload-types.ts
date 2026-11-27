@@ -185,6 +185,7 @@ export interface Occurrence {
   details: string;
   category: string;
   source?: string | null;
+  flyerUrl?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -373,6 +374,7 @@ export interface OccurrencesSelect<T extends boolean = true> {
   details?: T;
   category?: T;
   source?: T;
+  flyerUrl?: T;
   updatedAt?: T;
   createdAt?: T;
 }

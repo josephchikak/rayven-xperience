@@ -48,3 +48,17 @@ export function safeHttpUrl (value: string | null | undefined) {
     return null
   }
 }
+
+export function safeHttpsUrl (value: string | null | undefined) {
+  if (!value) return null
+  try {
+    const url = new URL(value)
+    return url.protocol === 'https:' && url.hostname ? url.toString() : null
+  } catch {
+    return null
+  }
+}
+
+export function isDirectImageUrl (value: string) {
+  return /\.(?:avif|gif|jpe?g|png|webp)$/i.test(new URL(value).pathname)
+}

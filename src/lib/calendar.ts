@@ -1,6 +1,7 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 import type { EventCity, EvidenceStatus } from './cities'
+import { safeHttpsUrl } from './dates'
 
 export type CalendarEvent = {
   slug: string
@@ -13,6 +14,7 @@ export type CalendarEvent = {
   details: string
   category: string
   source: string | null
+  flyer_url?: string
 }
 
 export type PublicContact = {
@@ -31,6 +33,7 @@ type OccurrenceRecord = {
   details: string
   category: string
   source?: string | null
+  flyerUrl?: string | null
   city?: EventCity
   evidence?: EvidenceStatus | null
 }
@@ -51,6 +54,7 @@ export const publicEvents = (rows: OccurrenceRecord[]): CalendarEvent[] => rows
   .filter(row => typeof row.event === 'object' && row.event !== null)
   .map(row => {
     const event = row.event as EventRecord
+    const flyerUrl = safeHttpsUrl(row.flyerUrl)
     return {
       slug: event.slug,
       name: event.name,
@@ -61,7 +65,8 @@ export const publicEvents = (rows: OccurrenceRecord[]): CalendarEvent[] => rows
       description: row.description,
       details: row.details,
       category: row.category,
-      source: row.source || null
+      source: row.source || null,
+      ...(flyerUrl ? { flyer_url: flyerUrl } : {})
     }
   })
   .sort((a, b) => a.start_day.localeCompare(b.start_day) || a.name.localeCompare(b.name))

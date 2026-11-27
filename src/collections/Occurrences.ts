@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { isDate } from '../lib/dates'
+import { isDate, safeHttpsUrl } from '../lib/dates'
 import { isPublisher, isStaff } from './access'
 
 export const isDay = isDate
@@ -54,5 +54,6 @@ export const Occurrences: CollectionConfig = {
     { name: 'details', type: 'textarea', required: true },
     { name: 'category', type: 'text', required: true },
     { name: 'source', type: 'text' },
+    { name: 'flyerUrl', type: 'text', validate: (value: unknown) => !value || typeof value === 'string' && !!safeHttpsUrl(value) || 'Use a valid HTTPS URL' },
   ]
 }

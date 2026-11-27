@@ -1,5 +1,5 @@
 import { createSign } from 'node:crypto'
-import { currentCalendarDate, isDate } from './dates'
+import { currentCalendarDate, isDate, safeHttpsUrl } from './dates'
 
 type Mode = 'dry-run' | 'one' | 'all'
 export type ImportStage = 'google-credentials' | 'google-token' | 'sheets-read' | 'queue-headers' | 'payload-read' | 'payload-write'
@@ -19,6 +19,7 @@ type Candidate = {
   details: string
   category: string
   source: string
+  flyerUrl?: string
   seedKey: string
 }
 
@@ -32,7 +33,8 @@ const aliases = {
   details: ['details', 'venue and time', 'venue', 'location'],
   category: ['category', 'event category', 'type'],
   source: ['source url', 'source link', 'source', 'event url', 'ticket url', 'link'],
-  slug: ['slug', 'event slug']
+  slug: ['slug', 'event slug'],
+  flyerUrl: ['flyer url', 'flyer link', 'flyerurl']
 } as const
 
 const normalize = (value: string) => value.toLowerCase().trim().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ')
@@ -56,6 +58,7 @@ export function readQueue (values: string[][], today = currentCalendarDate()) {
     const startDay = get('startDay')
     const endDay = get('endDay') || startDay
     const source = get('source')
+    const flyerUrl = safeHttpsUrl(get('flyerUrl')) || undefined
     let hasSource = false
     try { hasSource = new URL(source).protocol === 'https:' } catch { /* invalid source */ }
     const slug = slugify(get('slug') || name)
@@ -63,7 +66,7 @@ export function readQueue (values: string[][], today = currentCalendarDate()) {
       skipped++
       continue
     }
-    candidates.push({ slug, name, startDay, endDay, description: get('description'), details: get('details'), category: get('category'), source, seedKey: `${slug}@${startDay}` })
+    candidates.push({ slug, name, startDay, endDay, description: get('description'), details: get('details'), category: get('category'), source, flyerUrl, seedKey: `${slug}@${startDay}` })
   }
   return { candidates, skipped }
 }
@@ -148,7 +151,7 @@ export async function importAbujaQueue (mode: Mode, baseUrl: string, config: { a
     }
     if (!event) throw new Error('Payload event missing after creation')
     try {
-      await payloadRequest(baseUrl, config.apiKey, '/api/occurrences', { event: event.id, city: 'abuja', startDay: candidate.startDay, endDay: candidate.endDay, description: candidate.description, details: candidate.details, category: candidate.category, source: candidate.source, evidence: 'reported', seedKey: candidate.seedKey })
+      await payloadRequest(baseUrl, config.apiKey, '/api/occurrences', { event: event.id, city: 'abuja', startDay: candidate.startDay, endDay: candidate.endDay, description: candidate.description, details: candidate.details, category: candidate.category, source: candidate.source, ...(candidate.flyerUrl ? { flyerUrl: candidate.flyerUrl } : {}), evidence: 'reported', seedKey: candidate.seedKey })
       created++
       publicKeys.add(candidate.seedKey)
     } catch {

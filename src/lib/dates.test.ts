@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { defaultCalendarMonth, isDate, monthDays, shiftMonth } from './dates'
+import { defaultCalendarMonth, isDate, isDirectImageUrl, monthDays, safeHttpsUrl, shiftMonth } from './dates'
 import { isDay } from '../collections/Occurrences'
 
 test('calendar dates reject impossible days and retain month boundaries', () => {
@@ -30,4 +30,12 @@ test('calendar stays in the current month when an event overlaps it', () => {
 test('calendar falls back to the current month when there are no upcoming events', () => {
   const events = [{ start_day: '2026-10-01', end_day: '2026-10-02' }]
   assert.equal(defaultCalendarMonth(events, '2026-11-25'), '2026-11')
+})
+
+test('flyer URLs use HTTPS and direct image paths only', () => {
+  assert.equal(safeHttpsUrl('https://example.com/flyer.webp'), 'https://example.com/flyer.webp')
+  assert.equal(safeHttpsUrl('http://example.com/flyer.webp'), null)
+  assert.equal(safeHttpsUrl('javascript:alert(1)'), null)
+  assert.equal(isDirectImageUrl('https://example.com/flyer.JPG?size=large'), true)
+  assert.equal(isDirectImageUrl('https://www.instagram.com/p/abc123/'), false)
 })

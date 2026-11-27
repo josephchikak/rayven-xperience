@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "next dev",
     "start": "next start",
-    "test": "node --import tsx --test",
+    "test": "node --import tsx --test database.test.js seed/*.test.js src/collections/*.test.ts src/lib/*.test.ts",
     "build": "next build --webpack",
     "typecheck": "tsc --noEmit",
     "payload": "node --env-file-if-exists=.env.local node_modules/payload/bin.js",

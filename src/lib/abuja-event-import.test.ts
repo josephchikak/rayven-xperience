@@ -18,6 +18,47 @@ test('queue fails closed when verification header is missing', () => {
   assert.throws(() => readQueue([['Event Name', 'City', 'Date']], '2026-11-26'), (error: unknown) => error instanceof ImportStageError && error.stage === 'queue-headers')
 })
 
+test('optional flyer URL accepts valid HTTPS and ignores blank or invalid values', () => {
+  const flyerHeaders = [...headers, 'Unused', 'Another unused', 'Internal note', 'flyerUrl']
+  const row = (name: string, flyerUrl: string) => [name, ...valid.slice(1), '', '', '', flyerUrl]
+  const result = readQueue([flyerHeaders, row('With flyer', 'https://example.com/flyer.webp'), row('Blank flyer', ''), row('Invalid flyer', 'http://example.com/flyer.jpg'), row('Bad URL', 'javascript:alert(1)')], '2026-11-26')
+  assert.equal(result.candidates.length, 4)
+  assert.equal(result.candidates[0].flyerUrl, 'https://example.com/flyer.webp')
+  assert.equal(result.candidates[0].source, valid[7])
+  assert.equal(result.candidates[1].flyerUrl, undefined)
+  assert.equal(result.candidates[2].flyerUrl, undefined)
+  assert.equal(result.candidates[3].flyerUrl, undefined)
+  assert.equal(readQueue([headers, valid], '2026-11-26').candidates[0].flyerUrl, undefined)
+})
+
+test('import writes the flyer on the occurrence while preserving the source', async () => {
+  const originalFetch = globalThis.fetch
+  const privateKey = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }).toString()
+  const account = JSON.stringify({ client_email: 'test@example.com', private_key: privateKey })
+  let occurrence: Record<string, unknown> | undefined
+  try {
+    globalThis.fetch = async (url, options) => {
+      const path = String(url)
+      if (path.includes('oauth2.googleapis.com')) return Response.json({ access_token: 'token' })
+      if (path.includes('sheets.googleapis.com')) return Response.json({ values: [[...headers, 'flyerUrl'], [...valid, 'https://example.com/flyer.jpg']] })
+      if (path.endsWith('/api/calendar/events')) return Response.json({ events: [] })
+      if (path.includes('/api/occurrences?')) return Response.json({ docs: [] })
+      if (path.includes('/api/events?')) return Response.json({ docs: [{ id: 7 }] })
+      if (path.endsWith('/api/occurrences')) {
+        occurrence = JSON.parse(String(options?.body)) as Record<string, unknown>
+        return Response.json({ doc: { id: 9 } })
+      }
+      throw new Error(`Unexpected request: ${path}`)
+    }
+    const result = await importAbujaQueue('one', 'https://example.com', { account, spreadsheetId: 'sheet', apiKey: 'secret' })
+    assert.equal(result.created, 1)
+    assert.equal(occurrence?.flyerUrl, 'https://example.com/flyer.jpg')
+    assert.equal(occurrence?.source, valid[7])
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})
+
 test('credential parsing failure has a safe stage', async () => {
   await assert.rejects(importAbujaQueue('dry-run', 'https://example.com', { account: 'invalid', spreadsheetId: 'sheet', apiKey: 'secret' }), (error: unknown) => error instanceof ImportStageError && error.stage === 'google-credentials')
 })
