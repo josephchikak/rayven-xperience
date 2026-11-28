@@ -1,5 +1,18 @@
 # Abuja Radar Next.js and Payload conversion
 
+## Missing event flyers follow-up
+
+- [x] Inspect live branch, migration, records, and source imagery
+- [x] Add regression coverage and backfill missing existing flyer URLs
+- [x] Place responsive flyer above event description
+- [x] Run tests, typecheck, and build
+- [ ] Deploy after migration check and verify live desktop and mobile event page
+- [ ] Record results, including remote branch and any blocker
+
+### Review
+
+The production database has the checked-in flyer migration, but the deployed calendar API still omits flyer URLs. Three existing Abuja occurrences received poster URLs from their matching source pages using a conditional, flyer-only update: Abuja Fashion Cocktail, Capitol Film Fest IV, and A Night with the King. The official Renewed Hope event site confirmed the listing but did not expose a verified flyer. All 21 tests, typecheck, and the build pass on Node 24.22.3. Deployment and live browser verification remain.
+
 ## Abuja flyer update
 
 - [x] Confirm branch base and inspect import, schema, public projection, and detail page

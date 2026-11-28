@@ -59,6 +59,44 @@ test('import writes the flyer on the occurrence while preserving the source', as
   }
 })
 
+test('verified queue backfills only empty flyers on existing occurrences', async () => {
+  const originalFetch = globalThis.fetch
+  const privateKey = generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs8', format: 'pem' }).toString()
+  const account = JSON.stringify({ client_email: 'test@example.com', private_key: privateKey })
+  const sheetRows = [
+    [...headers, 'flyerUrl'],
+    [...valid, 'https://example.com/new.jpg'],
+    ['Second Night', 'Abuja', '2027-01-11', 'Verified', 'Second description', 'Second venue', 'Music', 'https://example.com/second', 'https://example.com/replacement.jpg']
+  ]
+  const patches: Array<{ path: string, body: Record<string, unknown> }> = []
+  try {
+    globalThis.fetch = async (url, options) => {
+      const path = String(url)
+      if (path.includes('oauth2.googleapis.com')) return Response.json({ access_token: 'token' })
+      if (path.includes('sheets.googleapis.com')) return Response.json({ values: sheetRows })
+      if (path.endsWith('/api/calendar/events')) return Response.json({ events: [
+        { slug: 'sample-music-night', city: 'abuja', start_day: '2027-01-10' },
+        { slug: 'second-night', city: 'abuja', start_day: '2027-01-11' }
+      ] })
+      if (path.includes('/api/occurrences?limit=1000&depth=1')) return Response.json({ docs: [
+        { id: 17, event: { slug: 'sample-music-night' }, city: 'abuja', startDay: '2027-01-10', flyerUrl: null, description: 'Keep this description' },
+        { id: 18, event: { slug: 'second-night' }, city: 'abuja', startDay: '2027-01-11', flyerUrl: 'https://example.com/original.jpg' }
+      ] })
+      if (options?.method === 'PATCH') {
+        patches.push({ path, body: JSON.parse(String(options.body)) as Record<string, unknown> })
+        return Response.json({ doc: { id: 17 } })
+      }
+      throw new Error(`Unexpected request: ${path}`)
+    }
+    const result = await importAbujaQueue('all', 'https://example.com', { account, spreadsheetId: 'sheet', apiKey: 'secret' })
+    assert.equal(result.updated, 1)
+    assert.equal(result.created, 0)
+    assert.deepEqual(patches, [{ path: 'https://example.com/api/occurrences/17', body: { flyerUrl: 'https://example.com/new.jpg' } }])
+  } finally {
+    globalThis.fetch = originalFetch
+  }
+})
+
 test('credential parsing failure has a safe stage', async () => {
   await assert.rejects(importAbujaQueue('dry-run', 'https://example.com', { account: 'invalid', spreadsheetId: 'sheet', apiKey: 'secret' }), (error: unknown) => error instanceof ImportStageError && error.stage === 'google-credentials')
 })

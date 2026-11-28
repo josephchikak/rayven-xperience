@@ -35,10 +35,10 @@ export default async function EventPage ({ params, searchParams }: Args) {
     <article className="card">
       <b>{cityLabels[event.city]} · {dateLabel(event.start_day)}{event.end_day !== event.start_day ? ` – ${dateLabel(event.end_day)}` : ''} · {event.start_day.slice(0, 4)}</b>
       {event.evidence ? <p className={`evidence evidence--${event.evidence}`}>{evidenceLabels[event.evidence]}</p> : null}
-      <p>{event.description}</p>
-      <p>{event.details}</p>
       {flyerUrl && isFlyerImage ? <Image className="event-flyer" src={flyerUrl} alt={`Flyer for ${event.name}`} width={900} height={1200} sizes="(max-width: 600px) 100vw, 600px" loading="lazy" unoptimized /> : null}
       {flyerUrl && !isFlyerImage ? <p><a href={flyerUrl} rel="noopener noreferrer" target="_blank">View event flyer ↗</a></p> : null}
+      <p>{event.description}</p>
+      <p>{event.details}</p>
       {source ? <a href={source} rel="noopener noreferrer">Source / evidence ↗</a> : null}
     </article>
     {contacts.map(contact => <article className="card" key={contact.id}>

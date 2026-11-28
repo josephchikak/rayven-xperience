@@ -112,12 +112,14 @@ async function getSheetValues (account: string, spreadsheetId: string) {
   }
 }
 
-async function payloadRequest (baseUrl: string, apiKey: string, path: string, body?: object) {
+type PayloadDoc = { id: number | string, event?: { slug: string } | number | string, city?: string, startDay?: string, flyerUrl?: string | null }
+
+async function payloadRequest (baseUrl: string, apiKey: string, path: string, body?: object, method: 'POST' | 'PATCH' = 'POST') {
   const stage = body ? 'payload-write' : 'payload-read'
   try {
-    const response = await fetch(`${baseUrl}${path}`, { method: body ? 'POST' : 'GET', headers: { Authorization: `users API-Key ${apiKey}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+    const response = await fetch(`${baseUrl}${path}`, { method: body ? method : 'GET', headers: { Authorization: `users API-Key ${apiKey}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
     if (!response.ok) throw new ImportStageError(stage, response.status)
-    return await response.json() as { docs?: Array<{ id: number | string }>, doc?: { id: number | string }, events?: Array<{ slug: string, city: string, start_day: string }> }
+    return await response.json() as { docs?: PayloadDoc[], doc?: PayloadDoc, events?: Array<{ slug: string, city: string, start_day: string }>, hasNextPage?: boolean }
   } catch (error) {
     if (error instanceof ImportStageError) throw error
     throw new ImportStageError(stage)
@@ -129,12 +131,39 @@ export async function importAbujaQueue (mode: Mode, baseUrl: string, config: { a
   const { candidates, skipped } = readQueue(values)
   const existing = await payloadRequest(baseUrl, config.apiKey, '/api/calendar/events')
   const publicKeys = new Set((existing.events || []).filter(row => row.city === 'abuja').map(row => `${row.slug}@${row.start_day}`))
+  const existingOccurrences = new Map<string, PayloadDoc>()
+  if (candidates.some(candidate => candidate.flyerUrl && publicKeys.has(candidate.seedKey))) {
+    let page = 1
+    let hasNextPage = true
+    while (hasNextPage) {
+      const result = await payloadRequest(baseUrl, config.apiKey, `/api/occurrences?limit=1000&depth=1&page=${page}`)
+      for (const occurrence of result.docs || []) {
+        if (typeof occurrence.event !== 'object' || !occurrence.event || occurrence.city !== 'abuja' || !occurrence.startDay) continue
+        existingOccurrences.set(`${occurrence.event.slug}@${occurrence.startDay}`, occurrence)
+      }
+      hasNextPage = !!result.hasNextPage
+      page++
+    }
+  }
   let created = 0
+  let updated = 0
   let duplicate = 0
   let eligible = 0
 
   for (const candidate of candidates) {
-    if (publicKeys.has(candidate.seedKey)) { duplicate++; continue }
+    if (publicKeys.has(candidate.seedKey)) {
+      const occurrence = existingOccurrences.get(candidate.seedKey)
+      if (candidate.flyerUrl && occurrence && !occurrence.flyerUrl?.trim()) {
+        eligible++
+        if (mode !== 'dry-run') {
+          await payloadRequest(baseUrl, config.apiKey, `/api/occurrences/${occurrence.id}`, { flyerUrl: candidate.flyerUrl }, 'PATCH')
+          occurrence.flyerUrl = candidate.flyerUrl
+          updated++
+        }
+        if (mode === 'one' && updated === 1) break
+      } else duplicate++
+      continue
+    }
     const keyPath = `/api/occurrences?where[seedKey][equals]=${encodeURIComponent(candidate.seedKey)}&limit=1&depth=0`
     const byKey = await payloadRequest(baseUrl, config.apiKey, keyPath)
     if (byKey.docs?.length) { duplicate++; continue }
@@ -161,5 +190,5 @@ export async function importAbujaQueue (mode: Mode, baseUrl: string, config: { a
     }
     if (mode === 'one' && created === 1) break
   }
-  return { mode, sheetRows: values.length - 1, skipped, eligible, created, duplicate }
+  return { mode, sheetRows: values.length - 1, skipped, eligible, created, updated, duplicate }
 }
