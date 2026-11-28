@@ -1,5 +1,7 @@
 # Lessons
 
+- For a missing flyer report, verify the live event detail page and production flyer data together. A rendered image component does not help when existing occurrences have no flyer URL or production still serves an older projection.
+
 - When imported events are stored as drafts, check what the public query and the built server actually render before telling the user that import alone makes the site populated
 - After a user reports an empty page, verify the live HTTP response, active process, and current build together; source code and a previously running server may differ
 - Preserve local calendar edits when correcting visibility, and keep the first event list visible without requiring the visitor to discover an expandable section

@@ -16,8 +16,8 @@ Show a verified flyer above the description on an event detail page, while prese
 - [x] Update duplicate handling to find the existing occurrence, patch only `flyerUrl` when empty, and preserve dry-run and one-event behavior.
 - [x] Move the detail page's inline image before the description and confirm responsive styling remains aspect-ratio preserving.
 - [x] Run the full tests, typecheck, and build on supported Node 24.
-- [ ] Check live source and database, apply a verified flyer to an existing event only if one can be authenticated, then deploy and verify the page on desktop and mobile.
-- [ ] Confirm the remote branch state before pushing and record the final result and any blocker.
+- [x] Check live source and database, apply a verified flyer to an existing event only if one can be authenticated, then deploy and verify the page on desktop and mobile.
+- [x] Confirm the remote branch state before pushing and record the final result and any blocker.
 
 ## Review focus
 

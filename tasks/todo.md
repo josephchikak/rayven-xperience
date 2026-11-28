@@ -6,12 +6,12 @@
 - [x] Add regression coverage and backfill missing existing flyer URLs
 - [x] Place responsive flyer above event description
 - [x] Run tests, typecheck, and build
-- [ ] Deploy after migration check and verify live desktop and mobile event page
-- [ ] Record results, including remote branch and any blocker
+- [x] Deploy after migration check and verify live desktop and mobile event page
+- [x] Record results, including remote branch and any blocker
 
 ### Review
 
-The production database has the checked-in flyer migration, but the deployed calendar API still omits flyer URLs. Three existing Abuja occurrences received poster URLs from their matching source pages using a conditional, flyer-only update: Abuja Fashion Cocktail, Capitol Film Fest IV, and A Night with the King. The official Renewed Hope event site confirmed the listing but did not expose a verified flyer. All 21 tests, typecheck, and the build pass on Node 24.22.3. Deployment and live browser verification remain.
+The production database already had the checked-in flyer migration. Three existing Abuja occurrences received poster URLs from their matching source pages using a conditional, flyer-only update: Abuja Fashion Cocktail, Capitol Film Fest IV, and A Night with the King. The official Renewed Hope event site confirmed the listing but did not expose a verified flyer, so its description remains visible without an image. All 21 tests, typecheck, and the build passed on Node 24.22.3. Commit `b0de761` was pushed to both `abuja-flyers` and `main` after checking the remote tips; Vercel reported a successful production deployment. The live calendar API now returns three flyer URLs. Clicking Capitol Film Fest IV from the live calendar showed the image above the description on desktop, and a 400 px mobile emulation displayed the full poster without cropping. The remaining content gap is the unavailable verified Renewed Hope flyer.
 
 ## Abuja flyer update
 
